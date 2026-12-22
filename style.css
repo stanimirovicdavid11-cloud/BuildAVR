@@ -1,0 +1,145 @@
+/* buildAVR – stilovi
+   Boje: #F5A623 (amber), #172A3A (navy), #FFFFFF, #222222
+   Font menjate ovde (--head, --body) i u <link> za Google Fonts u HTML-u. */
+:root{--amber:#F5A623;--navy:#172A3A;--ink:#222222;--white:#FFFFFF;--line:rgba(23,42,58,.18);--head:"Chakra Petch",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body,h1,h2,h3,p,ul,ol{margin:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.7 var(--body);color:var(--ink);background:var(--white)}
+h1,h2,h3{font-family:var(--head);color:var(--navy);line-height:1.1;font-weight:700}
+h2{font-size:clamp(1.9rem,3.8vw,2.9rem)}
+h3{font-size:1.5rem}
+p{max-width:62ch}
+svg,img{display:block;max-width:100%}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--amber)}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.section{padding:clamp(64px,9vw,112px) 0}
+.dark{background:var(--navy);color:var(--white)}
+.dark h1,.dark h2,.dark h3{color:var(--white)}
+.grid-bg{background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px}
+
+/* Zaglavlje */
+.site-header{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{height:56px;width:auto}
+.mark{display:block;font:300 1.9rem/1 var(--head);color:var(--navy)}
+.mark b{font-weight:700}
+.brand small{display:block;margin-top:5px;font:500 .85rem var(--head);opacity:.75}
+.nav{display:flex;align-items:center;gap:28px;font:600 1.05rem var(--head)}
+.nav a{text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
+.nav a:hover,.nav a[aria-current=page]{border-color:var(--amber)}
+.nav a.btn{padding:10px 22px;border:2px solid var(--amber)}
+.nav a.btn:hover{border-color:var(--navy)}
+.menu-btn{display:none;background:none;border:2px solid var(--navy);padding:8px 14px;font:700 1rem var(--head);color:var(--navy);cursor:pointer}
+
+/* Dugmad */
+.btn{display:inline-block;font:700 1.05rem var(--head);text-decoration:none;padding:14px 28px;border:2px solid var(--amber);background:var(--amber);color:var(--navy);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--navy);color:var(--amber)}
+.dark .btn:hover{background:transparent;color:var(--amber)}
+.btn.ghost{background:transparent;color:var(--white);border-color:rgba(255,255,255,.5)}
+.btn.ghost:hover{border-color:var(--amber);color:var(--amber)}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+
+/* Hero */
+.hero{padding:clamp(56px,8vw,96px) 0 clamp(48px,6vw,72px)}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4.3rem);max-width:19ch;margin-bottom:22px}
+.hero p{font-size:1.2rem;color:rgba(255,255,255,.82);margin-bottom:34px}
+.hud{width:100%;height:auto;margin-top:56px}
+.hud text{font:700 19px var(--head)}
+.scan{animation:scan 7s linear infinite alternate}
+@keyframes scan{from{transform:translateX(8px)}to{transform:translateX(1110px)}}
+
+/* Slogan traka */
+.slogan-band{background:var(--amber);padding:clamp(40px,6vw,72px) 0}
+.slogan-band .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.slogan-band h2{font-size:clamp(2.2rem,5vw,4rem)}
+.slogan-band p{font-size:1.1rem;color:var(--navy)}
+
+/* Naslov levo, lista desno */
+.split{display:grid;grid-template-columns:1fr 1.6fr;gap:64px;align-items:start}
+.split>h2{position:sticky;top:120px}
+.split p+p{margin-top:18px}
+.rows article{padding:32px 0 36px;border-top:2px solid var(--navy)}
+.rows article:last-child{border-bottom:2px solid var(--navy)}
+.rows h3{font-size:1.9rem;margin-bottom:10px}
+.dark .rows article{border-color:rgba(255,255,255,.35)}
+
+/* Presek stuba */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.two p{margin:18px 0 28px;color:rgba(255,255,255,.82)}
+.col{width:100%;max-width:460px;height:auto;justify-self:center}
+.col text{font:700 15px var(--head)}
+.col .o{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:100;stroke-dashoffset:100}
+.col .st{fill:none;stroke:var(--amber);stroke-width:5;stroke-dasharray:100;stroke-dashoffset:100}
+.col .bar{fill:var(--amber);stroke:var(--navy);stroke-width:2;transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.col .conc,.col .tag{opacity:0}
+.col.play .o{animation:draw 1.2s ease forwards}
+.col.play .st{animation:draw 1.4s 1.2s ease forwards}
+.col.play .bar{animation:pop .45s calc(2.6s + var(--d)) cubic-bezier(.3,1.6,.5,1) forwards}
+.col.play .conc{animation:fade 1.2s 4s ease forwards}
+.col.play .tag{animation:fade .6s 5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{transform:scale(1)}}
+@keyframes fade{to{opacity:1}}
+
+/* Koraci */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:s;margin-top:64px}
+.steps li{counter-increment:s;position:relative;border-top:3px solid var(--navy);padding-top:40px}
+.steps li::before{content:counter(s);position:absolute;top:-26px;left:0;width:48px;height:48px;display:grid;place-items:center;background:var(--amber);color:var(--navy);font:700 1.5rem var(--head)}
+.steps h3{margin-bottom:8px}
+
+/* Podstranice */
+.page-head{padding:clamp(56px,8vw,96px) 0}
+.page-head h1{font-size:clamp(2.2rem,5vw,3.8rem);max-width:20ch;margin-bottom:20px}
+.page-head p{font-size:1.2rem;color:rgba(255,255,255,.82)}
+.cta{background:var(--amber);padding:64px 0}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.cta h2{max-width:20ch}
+.cta .btn{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.cta .btn:hover{background:transparent;color:var(--navy)}
+
+/* Kontakt */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-bottom:64px}
+.cols>div{border-top:4px solid var(--amber);padding-top:18px}
+.cols strong{display:block;font:700 1.3rem var(--head);color:var(--navy);margin-bottom:4px}
+form{display:grid;gap:18px;border:2px solid var(--navy);padding:clamp(24px,4vw,44px)}
+label{display:grid;gap:6px;font:600 1rem var(--head);color:var(--navy)}
+input,select,textarea{font:400 1rem var(--body);padding:12px 14px;border:2px solid var(--line);border-radius:0;background:var(--white);color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--navy);outline:0;box-shadow:0 0 0 3px var(--amber)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form .btn{justify-self:start}
+#form-done{border:2px solid var(--navy);border-left:8px solid var(--amber);padding:32px}
+#form-done h3{margin-bottom:8px}
+
+/* Podnožje */
+.site-footer{border-top:8px solid var(--amber);padding:clamp(48px,7vw,88px) 0 32px}
+.slogan{max-width:none;font:700 clamp(2.4rem,8vw,6.5rem)/1 var(--head);color:var(--navy);margin-bottom:56px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding:32px 0;border-top:1px solid var(--line)}
+.foot-grid p{margin-top:10px}
+.foot-grid strong{display:block;font:700 1.1rem var(--head);color:var(--navy);margin-bottom:8px}
+.foot-grid a{display:block;text-decoration:none;padding:2px 0}
+.foot-grid a:hover{text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:3px}
+.legal{max-width:none;font-size:.9rem;opacity:.7}
+
+@media (max-width:900px){
+  .split,.two,.slogan-band .wrap,.cols,.steps,.foot-grid{grid-template-columns:1fr;gap:40px}
+  .steps{gap:56px}
+  .split>h2{position:static}
+  .menu-btn{display:block}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--white);flex-direction:column;align-items:flex-start;padding:20px;gap:16px;border-bottom:1px solid var(--line)}
+  .nav.open{display:flex}
+  .row{grid-template-columns:1fr}
+}
+@media (max-width:480px){.brand small{display:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .scan{animation:none}
+  .col.play *{animation:none!important}
+  .col .o,.col .st{stroke-dashoffset:0}
+  .col .bar{transform:none}
+  .col .conc,.col .tag{opacity:1}
+}
